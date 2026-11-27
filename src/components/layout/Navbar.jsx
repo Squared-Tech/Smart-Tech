@@ -1,0 +1,158 @@
+import { useEffect, useState } from 'react'
+import { NavLink, useLocation } from 'react-router-dom'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowRight, Menu, X } from 'lucide-react'
+import Logo from './Logo.jsx'
+import Button from '../ui/Button.jsx'
+import WhatsAppIcon from '../ui/WhatsAppIcon.jsx'
+import { navLinks, whatsappLabel, whatsappLink } from '../../data/site.js'
+
+export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
+  const location = useLocation()
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    setOpen(false)
+  }, [location.pathname, location.hash])
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [open])
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    const onResize = () => {
+      if (window.innerWidth >= 1280) setOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    window.addEventListener('resize', onResize)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('resize', onResize)
+    }
+  }, [])
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
+        scrolled || open
+          ? 'border-white/10 bg-[#100421]/85 shadow-[0_24px_60px_-32px_rgba(4,0,14,0.95)] backdrop-blur-md'
+          : 'border-white/5 bg-[#16072E]/35 backdrop-blur-md'
+      }`}
+    >
+      <div className="container-x flex h-20 items-center justify-between gap-2 xl:gap-4">
+        <Logo />
+
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 xl:flex">
+          {navLinks.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === '/'}
+              className={({ isActive }) =>
+                `relative rounded-full px-2 py-2 text-sm font-semibold transition xl:px-4 ${
+                  isActive ? 'text-white' : 'text-white/65 hover:text-white'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <span className="relative">
+                  {link.label}
+                  <span
+                    className={`absolute -bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-brand-300 shadow-[0_0_10px_rgba(196,181,253,0.9)] transition-opacity ${
+                      isActive ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  />
+                </span>
+              )}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="hidden items-center gap-3 xl:flex">
+          <a
+            href={whatsappLink()}
+            target="_blank"
+            rel="noreferrer noopener"
+            title={whatsappLabel}
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-white/75 transition hover:border-white/30 hover:bg-white/[0.08] hover:text-white"
+          >
+            <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+            Chat on WhatsApp
+          </a>
+          <Button to="/contact" className="py-2.5">
+            Get a Quote
+            <ArrowRight className="h-4 w-4" />
+          </Button>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+          className="grid h-11 w-11 place-items-center rounded-2xl border border-white/15 bg-white/[0.06] text-white backdrop-blur-md transition hover:border-white/30 hover:bg-white/[0.1] xl:hidden"
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            id="mobile-menu"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-t border-white/10 bg-[#100421]/95 backdrop-blur-md xl:hidden"
+          >
+            <div className="container-x flex max-h-[calc(100vh-5rem)] flex-col gap-1 overflow-y-auto pb-24 pt-5">
+              {navLinks.map((link) => (
+                <NavLink
+                  key={link.to}
+                  to={link.to}
+                  end={link.to === '/'}
+                  className={({ isActive }) =>
+                    `rounded-2xl px-4 py-3 text-sm font-semibold transition ${
+                      isActive
+                        ? 'border border-white/10 bg-white/10 text-white'
+                        : 'text-white/70 hover:bg-white/[0.06] hover:text-white'
+                    }`
+                  }
+                >
+                  {link.label}
+                </NavLink>
+              ))}
+              <div className="mt-3 flex flex-col gap-2">
+                <Button to="/contact">
+                  Get a Quote
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+                <Button href={whatsappLink()} variant="secondary">
+                  <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+                  {whatsappLabel}
+                </Button>
+              </div>
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </header>
+  )
+}
