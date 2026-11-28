@@ -54,7 +54,7 @@ export default function Navbar() {
       }`}
     >
       <div className="container-x flex h-20 items-center justify-between gap-2 xl:gap-4">
-        <Logo />
+        <Logo compactOnMobile />
 
         <nav aria-label="Main navigation" className="hidden items-center xl:flex">
           {navLinks.map((link) => (
@@ -112,9 +112,10 @@ export default function Navbar() {
             to="/find-quote"
             aria-label="Find my quote"
             title="Find my quote"
-            className="grid h-11 w-11 place-items-center rounded-2xl border border-white/15 bg-white/[0.06] text-brand-200 backdrop-blur-md transition hover:border-white/30 hover:bg-white/[0.1]"
+            className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-2xl border border-white/15 bg-white/[0.06] px-2.5 text-[0.7rem] font-bold text-brand-200 backdrop-blur-md transition hover:border-white/30 hover:bg-white/[0.1] min-[360px]:gap-2 min-[360px]:px-3 min-[360px]:text-xs"
           >
-            <Search className="h-5 w-5" aria-hidden="true" />
+            <Search className="h-4 w-4" aria-hidden="true" />
+            Find my quote
           </Link>
           <button
             type="button"

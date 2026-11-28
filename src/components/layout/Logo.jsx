@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-export default function Logo({ onClick }) {
+export default function Logo({ onClick, compactOnMobile = false }) {
   return (
     <Link
       to="/"
@@ -23,7 +23,11 @@ export default function Logo({ onClick }) {
           <circle cx="45" cy="43" r="3.5" fill="#FFFFFF" fillOpacity="0.55" />
         </svg>
       </span>
-      <span className="whitespace-nowrap leading-tight">
+      <span
+        className={`whitespace-nowrap leading-tight ${
+          compactOnMobile ? 'hidden min-[420px]:block' : ''
+        }`}
+      >
         <span className="block font-display text-lg font-extrabold tracking-tight text-white">
           SmartTech
         </span>
