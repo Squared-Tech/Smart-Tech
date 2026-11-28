@@ -3,7 +3,13 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { config } from '../config.js'
 
-const useBlobs = Boolean(process.env.NETLIFY_BLOBS_CONTEXT)
+let useBlobs = Boolean(process.env.NETLIFY_BLOBS_CONTEXT)
+
+export const isUsingBlobs = () => useBlobs
+
+export function enableNetlifyBlobs() {
+  useBlobs = true
+}
 
 let storesPromise = null
 function getStores() {
@@ -86,7 +92,7 @@ export async function updateEnquiry(record) {
 export async function getEnquiry(reference) {
   if (useBlobs) {
     const { enquiries } = await getStores()
-    return (await enquiries.getJSON(`enquiries/${reference}`)) || null
+    return (await enquiries.get(`enquiries/${reference}`, { type: 'json' })) || null
   }
   try {
     const raw = await fs.readFile(path.join(enquiriesDir(), `${reference}.json`), 'utf8')
@@ -103,7 +109,7 @@ export async function listEnquiries() {
     const { enquiries } = await getStores()
     const { blobs } = await enquiries.list({ prefix: 'enquiries/' })
     records = (
-      await Promise.all(blobs.map((blob) => enquiries.getJSON(blob.key)))
+      await Promise.all(blobs.map((blob) => enquiries.get(blob.key, { type: 'json' })))
     ).filter(Boolean)
   } else {
     await ensureDirs()
@@ -146,7 +152,7 @@ export async function findDuplicate(hash) {
   let entry = null
   if (useBlobs) {
     const { enquiries } = await getStores()
-    entry = await enquiries.getJSON(key)
+    entry = await enquiries.get(key, { type: 'json' })
   } else {
     try {
       entry = JSON.parse(await fs.readFile(path.join(dedupeDir(), `${hash}.json`), 'utf8'))

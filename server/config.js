@@ -1,9 +1,21 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const resolveRoot = () => {
+  try {
+    return path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+  } catch {
+    return process.cwd()
+  }
+}
 
-const isProd = process.env.NODE_ENV === 'production'
+const root = resolveRoot()
+
+const onNetlify =
+  Boolean(process.env.NETLIFY) ||
+  Boolean(process.env.NETLIFY_BLOBS_CONTEXT) ||
+  Boolean(process.env.AWS_LAMBDA_FUNCTION_NAME)
+const isProd = process.env.NODE_ENV === 'production' || onNetlify
 const smtpHost = process.env.SMTP_HOST || ''
 
 let mailMode = 'file'

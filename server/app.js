@@ -7,6 +7,7 @@ import {
   findDuplicate,
   getAttachment,
   getEnquiry,
+  isUsingBlobs,
   listEnquiries,
   markDuplicate,
   saveEnquiry,
@@ -96,7 +97,7 @@ api.get('/health', (req, res) => {
     email: config.mail.mode,
     emailConfigured: emailConfigured(),
     adminConfigured,
-    storage: process.env.NETLIFY_BLOBS_CONTEXT ? 'netlify-blobs' : 'local-files',
+    storage: isUsingBlobs() ? 'netlify-blobs' : 'local-files',
   })
 })
 
