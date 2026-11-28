@@ -4,7 +4,7 @@ import Logo from './Logo.jsx'
 import Bubbles from '../ui/Bubbles.jsx'
 import WhatsAppIcon from '../ui/WhatsAppIcon.jsx'
 import { serviceCategories } from '../../data/services.js'
-import { representatives, repLocationLabel, site, whatsappLabel, whatsappLink } from '../../data/site.js'
+import { representatives, repAreaLabel, site, whatsappLabel, whatsappLink } from '../../data/site.js'
 
 const quickLinks = [
   { label: 'Home', to: '/' },
@@ -13,6 +13,7 @@ const quickLinks = [
   { label: 'All services', to: '/services' },
   { label: 'Portfolio', to: '/portfolio' },
   { label: 'Promotions', to: '/promotions' },
+  { label: 'Find my quote', to: '/find-quote' },
   { label: 'Contact and quotes', to: '/contact' },
 ]
 
@@ -103,10 +104,10 @@ export default function Footer() {
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-200" />
                 <span>
                   <span className="block font-semibold text-white/80">
-                    Offices: Chibombo and Lusaka
+                    Representatives serving four locations
                   </span>
                   <span className="mt-0.5 block text-xs text-white/50">
-                    Chibombo Turn Off, Central Province, Zambia
+                    Chibombo, Kabwe, Lusaka, and Ndola
                   </span>
                 </span>
               </li>
@@ -123,7 +124,7 @@ export default function Footer() {
                       {person.name}
                     </a>
                     <span className="mt-0.5 block text-xs text-white/50">
-                      {repLocationLabel(person)}
+                      {repAreaLabel(person)}
                     </span>
                   </span>
                 </li>
@@ -150,7 +151,7 @@ export default function Footer() {
 
         <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {year} SmartTech Digital Centre. All rights reserved.</p>
-          <p>Offices: Chibombo and Lusaka, Zambia.</p>
+          <p>Representatives serving Chibombo, Kabwe, Lusaka, and Ndola.</p>
         </div>
       </div>
     </footer>

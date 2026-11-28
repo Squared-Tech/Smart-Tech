@@ -28,7 +28,7 @@ export default function CtaSection({
             <p className="mt-4 text-base leading-relaxed text-white/70">{description}</p>
             <p className="mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-white/50">
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-              Offices in Chibombo and Lusaka, serving all of Zambia
+              Representatives serving Chibombo, Kabwe, Lusaka, and Ndola
             </p>
             <p className="mt-2 text-sm text-white/60">
               Enquiries are answered on WhatsApp by our team.

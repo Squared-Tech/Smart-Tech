@@ -42,7 +42,7 @@ export default function CategoryCard({ category }) {
 
       <div className="mt-auto flex flex-wrap gap-3 pt-4">
         <Button
-          to={`/contact?service=${encodeURIComponent(category.title)}`}
+          to={`/contact?service=${encodeURIComponent(category.title)}#contact-form`}
           className="px-5 py-2.5"
         >
           Request this service

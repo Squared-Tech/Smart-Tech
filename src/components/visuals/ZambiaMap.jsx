@@ -4,10 +4,34 @@ const OUTLINE =
   'M187 218 L261 211 L357 239 L417 295 L490 358 L557 309 L557 253 L594 127 L661 36 L728 85 L831 99 L861 211 L824 302 L816 372 L868 435 L661 491 L594 575 L439 645 L306 691 L254 687 L173 666 L114 652 L47 526 L25 407 L32 351 L99 281 L158 225 Z'
 
 export const mapCities = [
-  { name: 'Chibombo', note: 'Office', x: 445, y: 467 },
-  { name: 'Kabwe', x: 502, y: 452 },
-  { name: 'Lusaka', note: 'Office', x: 489, y: 520 },
-  { name: 'Ndola', x: 515, y: 349 },
+  {
+    name: 'Chibombo',
+    note: 'Representative',
+    x: 445,
+    y: 467,
+    label: { anchor: 'end', dx: -22, dy: 2, noteDy: 20, size: 18, weight: 800 },
+  },
+  {
+    name: 'Kabwe',
+    note: 'Representative',
+    x: 502,
+    y: 452,
+    label: { anchor: 'start', dx: 20, dy: 2, noteDy: 20, size: 16.5, weight: 700 },
+  },
+  {
+    name: 'Lusaka',
+    note: 'Representative',
+    x: 489,
+    y: 520,
+    label: { anchor: 'start', dx: 20, dy: 14, noteDy: 32, size: 16.5, weight: 700 },
+  },
+  {
+    name: 'Ndola',
+    note: 'Representative',
+    x: 515,
+    y: 349,
+    label: { anchor: 'start', dx: 20, dy: -8, noteDy: 10, size: 16.5, weight: 700 },
+  },
 ]
 
 const routes = [
@@ -32,8 +56,8 @@ export default function ZambiaMap({ tone = 'dark', className = '' }) {
     >
       <title id={`${id}-title`}>SmartTech Digital Centre service coverage across Zambia</title>
       <desc id={`${id}-desc`}>
-        Map illustration of Zambia marking the SmartTech locations in Chibombo, Kabwe, Lusaka,
-        and Ndola.
+        Map illustration of Zambia marking the SmartTech representative locations in Chibombo, Kabwe,
+        Lusaka, and Ndola.
       </desc>
 
       <defs>
@@ -114,76 +138,33 @@ export default function ZambiaMap({ tone = 'dark', className = '' }) {
           />
           <circle cx={city.x} cy={city.y} r={3} fill={dark ? '#6C2BD9' : '#3B176F'} />
 
-          {city.name === 'Chibombo' && (
-            <g
-              fill={labelFill}
-              fontFamily="'Plus Jakarta Sans', Inter, sans-serif"
-              textAnchor="end"
-              filter={`url(#${id}-label)`}
-              paintOrder="stroke"
-              stroke={labelStroke}
-              strokeWidth="5"
-            >
-              <text x={city.x - 22} y={city.y + 2} fontSize="18" fontWeight="800">
-                {city.name}
-              </text>
-              <text x={city.x - 22} y={city.y + 20} fontSize="11.5" fontWeight="600" opacity="0.75">
-                {city.note}
-              </text>
-            </g>
-          )}
-
-          {city.name === 'Kabwe' && (
+          <g
+            fill={labelFill}
+            fontFamily="'Plus Jakarta Sans', Inter, sans-serif"
+            textAnchor={city.label.anchor}
+            filter={`url(#${id}-label)`}
+            paintOrder="stroke"
+            stroke={labelStroke}
+            strokeWidth="5"
+          >
             <text
-              x={city.x + 20}
-              y={city.y + 2}
-              fill={labelFill}
-              fontSize="16.5"
-              fontWeight="700"
-              fontFamily="'Plus Jakarta Sans', Inter, sans-serif"
-              filter={`url(#${id}-label)`}
-              paintOrder="stroke"
-              stroke={labelStroke}
-              strokeWidth="5"
+              x={city.x + city.label.dx}
+              y={city.y + city.label.dy}
+              fontSize={city.label.size}
+              fontWeight={city.label.weight}
             >
               {city.name}
             </text>
-          )}
-
-          {city.name === 'Lusaka' && (
-            <g
-              fill={labelFill}
-              fontFamily="'Plus Jakarta Sans', Inter, sans-serif"
-              filter={`url(#${id}-label)`}
-              paintOrder="stroke"
-              stroke={labelStroke}
-              strokeWidth="5"
-            >
-              <text x={city.x + 20} y={city.y + 14} fontSize="16.5" fontWeight="700">
-                {city.name}
-              </text>
-              <text x={city.x + 20} y={city.y + 32} fontSize="11.5" fontWeight="600" opacity="0.75">
-                {city.note}
-              </text>
-            </g>
-          )}
-
-          {city.name === 'Ndola' && (
             <text
-              x={city.x + 20}
-              y={city.y - 8}
-              fill={labelFill}
-              fontSize="16.5"
-              fontWeight="700"
-              fontFamily="'Plus Jakarta Sans', Inter, sans-serif"
-              filter={`url(#${id}-label)`}
-              paintOrder="stroke"
-              stroke={labelStroke}
-              strokeWidth="5"
+              x={city.x + city.label.dx}
+              y={city.y + city.label.noteDy}
+              fontSize="11.5"
+              fontWeight="600"
+              opacity="0.75"
             >
-              {city.name}
+              {city.note}
             </text>
-          )}
+          </g>
         </g>
       ))}
 

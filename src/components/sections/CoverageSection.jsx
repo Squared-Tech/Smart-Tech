@@ -52,17 +52,17 @@ export default function CoverageSection({ detailed = false }) {
               <p>
                 Many SmartTech services can be delivered remotely. Share your documents,
                 requirements, and feedback through WhatsApp, email, or another online channel, and
-                work can be completed without a trip to Chibombo.
+                work can be completed without travelling.
               </p>
               <p>
-                Printing, photocopying, scanning, and other physical services are available at our
-                Chibombo office at Chibombo Turn Off. Where delivery or collection is needed,
-                arrangements are confirmed individually before work begins.
+                Printing, photocopying, scanning, and other physical services are arranged through
+                your representative. Where delivery or collection is needed, arrangements are
+                confirmed individually before work begins.
               </p>
               <p>
-                Our representatives in Kabwe, Lusaka, and Ndola support clients in those locations,
-                and most services can be completed remotely. Tell us your location so we can point
-                you to the right local contact.
+                Four SmartTech representatives serve Chibombo, Kabwe, Lusaka, and Ndola. Most
+                services can be completed remotely. Tell us your location and we will point you to
+                the right representative.
               </p>
             </div>
           )}
@@ -80,7 +80,8 @@ export default function CoverageSection({ detailed = false }) {
           </div>
 
           <p className="mt-4 text-xs font-medium text-white/50">
-            Offices in Chibombo and Lusaka. WhatsApp enquiries are answered by our team.
+            Representatives serving Chibombo, Kabwe, Lusaka, and Ndola. WhatsApp enquiries are
+            answered by our team.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -106,14 +107,15 @@ export default function CoverageSection({ detailed = false }) {
                 One Digital Services Partner. Nationwide Coverage.
               </p>
               <p className="mt-1 text-xs text-white/55">
-                Offices: Chibombo Turn Off and Lusaka. Remote support available across Zambia.
+                Representatives serving Chibombo, Kabwe, Lusaka, and Ndola. Remote support available
+                across Zambia.
               </p>
             </div>
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-1 text-[0.7rem] font-semibold text-white/55">
               <span className="inline-flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-full border-2 border-brand-300 bg-white" />
-                SmartTech location
+                Representative location
               </span>
               <span className="inline-flex items-center gap-2">
                 <span className="h-0.5 w-6 rounded-full bg-brand-300/70" />

@@ -122,7 +122,7 @@ export const serviceCategories = [
     title: 'Printing and digital support',
     icon: Printer,
     blurb:
-      'Printing, photocopying, scanning, document editing, and general computer support at our Chibombo location.',
+      'Printing, photocopying, scanning, document editing, and general computer support arranged through your representative.',
     items: [
       'Document printing',
       'Photocopying',
@@ -132,6 +132,19 @@ export const serviceCategories = [
     ],
   },
 ]
+
+const shortTitles = {
+  web: 'Web & software',
+  'data-ai': 'Data & AI',
+  office: 'Office & docs',
+  'business-online': 'Business online',
+  writing: 'Research & writing',
+  design: 'Design & branding',
+  cv: 'CVs & docs',
+  printing: 'Printing & support',
+}
+
+export const serviceShortTitle = (category) => shortTitles[category.id] || category.title
 
 export const featuredServices = serviceCategories.filter((category) =>
   ['web', 'data-ai', 'office', 'business-online', 'design', 'cv'].includes(category.id),

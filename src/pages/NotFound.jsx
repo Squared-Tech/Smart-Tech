@@ -3,12 +3,9 @@ import PageMeta from '../lib/PageMeta.jsx'
 import Button from '../components/ui/Button.jsx'
 import Reveal from '../components/ui/Reveal.jsx'
 import WhatsAppIcon from '../components/ui/WhatsAppIcon.jsx'
-import { useRepresentative } from '../context/RepresentativeContext.jsx'
-import { repLocationLabel, site, whatsappLabel, whatsappLink } from '../data/site.js'
+import { site, whatsappLabel, whatsappLink } from '../data/site.js'
 
 export default function NotFound() {
-  const { rep } = useRepresentative()
-
   return (
     <>
       <PageMeta
@@ -45,9 +42,9 @@ export default function NotFound() {
         <div className="container-x grid gap-6 sm:grid-cols-3">
           <div className="glass-card p-6">
             <WhatsAppIcon className="h-5 w-5 text-[#25D366]" />
-            <h2 className="mt-4 text-sm font-bold text-white">Chat on WhatsApp</h2>
+            <h2 className="mt-4 text-sm font-bold text-white">Talk to a Representative</h2>
             <p className="mt-1 text-sm text-white/60">
-              {rep.name}, {repLocationLabel(rep)}
+              Message us and we will help you find what you need.
             </p>
             <a href={whatsappLink()} className="mt-1 block text-sm text-white/60 hover:text-brand-200">
               {whatsappLabel}
@@ -62,9 +59,11 @@ export default function NotFound() {
           </div>
           <div className="glass-card p-6">
             <MapPin className="h-5 w-5 text-brand-200" aria-hidden="true" />
-            <h2 className="mt-4 text-sm font-bold text-white">Find us</h2>
-            <p className="mt-1 text-sm text-white/60">Offices: Chibombo and Lusaka</p>
-            <p className="mt-1 text-xs text-white/45">{site.location}</p>
+            <h2 className="mt-4 text-sm font-bold text-white">Service coverage</h2>
+            <p className="mt-1 text-sm text-white/60">
+              Representatives serving Chibombo, Kabwe, Lusaka, and Ndola.
+            </p>
+            <p className="mt-1 text-xs text-white/45">Remote support across Zambia.</p>
           </div>
         </div>
       </section>

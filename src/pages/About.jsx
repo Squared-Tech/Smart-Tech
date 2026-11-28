@@ -15,12 +15,14 @@ import Reveal from '../components/ui/Reveal.jsx'
 import SectionHeading from '../components/ui/SectionHeading.jsx'
 import CtaSection from '../components/sections/CtaSection.jsx'
 import RepresentativeSection from '../components/sections/RepresentativeSection.jsx'
-import { site } from '../data/site.js'
+import AboutHeroPanel from '../components/hero/AboutHeroPanel.jsx'
 
 const glance = [
   { label: 'Business', value: 'ICT, digital services, and business support' },
-  { label: 'Offices', value: 'Chibombo Turn Off and Lusaka' },
-  { label: 'Representatives', value: 'Chibombo, Lusaka, Kabwe, and Ndola' },
+  {
+    label: 'Representatives',
+    value: 'Four, serving Chibombo, Kabwe, Lusaka, and Ndola',
+  },
   { label: 'Coverage', value: 'Chibombo, Kabwe, Lusaka, Ndola, and all of Zambia' },
   { label: 'Who we work with', value: 'Individuals, businesses, institutions, and organizations' },
   { label: 'Remote services', value: 'Available through WhatsApp and email' },
@@ -54,7 +56,7 @@ const values = [
   },
   {
     title: 'Nationwide access',
-    text: 'Clients outside Chibombo can receive many SmartTech services remotely.',
+    text: 'Clients outside these four locations can receive many SmartTech services remotely.',
     icon: Users,
   },
 ]
@@ -98,13 +100,14 @@ export default function About() {
     <>
       <PageMeta
         title="About SmartTech Digital Centre"
-        description="SmartTech Digital Centre is an ICT and digital services business with offices in Chibombo and Lusaka, Zambia, providing technology solutions, professional documents, and business support nationwide."
+        description="SmartTech Digital Centre is an ICT and digital services business with representatives serving Chibombo, Kabwe, Lusaka, and Ndola, Zambia, providing technology solutions, professional documents, and business support nationwide."
       />
 
       <PageHero
         eyebrow="About SmartTech"
         title="A local digital partner with nationwide reach."
         description="SmartTech Digital Centre brings technology, document services, and business support together for individuals, businesses, institutions, and organizations across Zambia."
+        aside={<AboutHeroPanel />}
       >
         <div className="flex flex-wrap gap-3">
           <Button to="/services">
@@ -126,17 +129,16 @@ export default function About() {
             </h2>
             <p className="mt-5 text-base leading-relaxed text-white/65">
               SmartTech Digital Centre is an ICT and digital services business providing technology
-              solutions, professional document services, and business support. We have offices
-              in Chibombo, at Chibombo Turn Off in Central Province, and in Lusaka. From there we
-              work with individuals, businesses, institutions, and organizations in different parts
-              of Zambia.
+              solutions, professional document services, and business support. Our representatives
+              serve Chibombo, Kabwe, Lusaka, and Ndola, and we work with individuals, businesses,
+              institutions, and organizations in different parts of Zambia.
             </p>
             <p className="mt-4 text-base leading-relaxed text-white/65">
               Our service range covers web and software development, data and AI services,
               Microsoft Office and document work, online application assistance, research and
               professional writing, graphic design, CVs, and printing. Many services can be
-              completed remotely, which allows clients outside Chibombo to work with us without
-              travelling.
+              completed remotely, which allows clients outside these four locations to work with us
+              without travelling.
             </p>
             <p className="mt-4 text-base leading-relaxed text-white/65">
               Every project starts with a conversation about what you need, followed by a clear
@@ -175,8 +177,8 @@ export default function About() {
                 </dl>
 
                 <p className="glass-deep mt-6 px-4 py-3 text-xs leading-relaxed text-white/55">
-                  Offices: Chibombo and Lusaka. The Chibombo office, at {site.location},
-                  handles printing and other physical services.
+                  Representatives serve Chibombo, Kabwe, Lusaka, and Ndola. Printing and other
+                  physical services are arranged individually.
                 </p>
               </div>
             </div>
@@ -218,7 +220,7 @@ export default function About() {
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed text-white/60">
                   We want SmartTech to be known for quality work, honest service, and genuine care
-                  for the people and organizations we work with, in Chibombo and nationwide.
+                  for the people and organizations we work with, across Zambia.
                 </p>
                 <div className="mt-auto flex flex-wrap gap-2 pt-8">
                   {['Chibombo', 'Kabwe', 'Lusaka', 'Ndola', 'Zambia'].map((town) => (
@@ -321,14 +323,14 @@ export default function About() {
           <Reveal delay={0.1}>
             <SectionHeading
               eyebrow="Nationwide service coverage"
-              title="Based in Chibombo and Lusaka, working across Zambia."
-              description="Our Chibombo and Lusaka offices anchor the business while representatives in Kabwe and Ndola support clients locally. Remote work is a normal part of how we serve clients."
+              title="Four representatives, serving clients across Zambia."
+              description="SmartTech has representatives serving Chibombo, Kabwe, Lusaka, and Ndola. Remote work is a normal part of how we serve clients, and physical arrangements are confirmed individually."
             />
             <p className="mt-4 text-sm leading-relaxed text-white/60">
               Digital services such as website development, software work, data processing,
-              document preparation, and design can be completed online. Physical services such as
-              printing, photocopying, and scanning are available at our Chibombo office, with
-              any delivery or collection arrangements confirmed individually.
+              document preparation, and design can be completed online. Printing, photocopying, and
+              scanning are arranged through your representative, with delivery or collection
+              confirmed individually.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               {['Chibombo', 'Kabwe', 'Lusaka', 'Ndola', 'All of Zambia'].map((town) => (
@@ -351,8 +353,8 @@ export default function About() {
 
       <RepresentativeSection
         eyebrow="Meet your representative"
-        title="A named local contact for every location."
-        description="Each SmartTech location has a representative who knows the area. Select your location to see your local contact. Every WhatsApp button opens a chat with SmartTech."
+        title="A named representative for every location."
+        description="Each SmartTech representative serves a location and knows the area. Select your location to see your representative. Every WhatsApp button opens a chat with SmartTech."
       />
 
       <CtaSection

@@ -4,6 +4,7 @@ import PageHero from '../components/ui/PageHero.jsx'
 import Button from '../components/ui/Button.jsx'
 import TeamSection from '../components/sections/TeamSection.jsx'
 import CtaSection from '../components/sections/CtaSection.jsx'
+import TeamHeroCollage from '../components/hero/TeamHeroCollage.jsx'
 import { teamIntro } from '../data/team.js'
 
 export default function Team() {
@@ -17,7 +18,8 @@ export default function Team() {
       <PageHero
         eyebrow="Meet our team"
         title="Creativity, technical expertise, and innovation in one team."
-        description={`${teamIntro} You work with named specialists across creative media, graphic design, software engineering, and technical support, from our offices in Chibombo and Lusaka.`}
+        description={`${teamIntro} You work with named specialists across creative media, graphic design, software engineering, and technical support, with representatives serving Chibombo, Kabwe, Lusaka, and Ndola.`}
+        aside={<TeamHeroCollage />}
       >
         <div className="flex flex-wrap gap-3">
           <Button href="#team">

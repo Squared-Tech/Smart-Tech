@@ -1,10 +1,12 @@
 import { useState } from 'react'
-import { Sparkles } from 'lucide-react'
+import { ArrowRight, Sparkles } from 'lucide-react'
 import PageMeta from '../lib/PageMeta.jsx'
 import PageHero from '../components/ui/PageHero.jsx'
+import Button from '../components/ui/Button.jsx'
 import Reveal from '../components/ui/Reveal.jsx'
 import ProjectCard from '../components/cards/ProjectCard.jsx'
 import CtaSection from '../components/sections/CtaSection.jsx'
+import PortfolioHeroIndex from '../components/hero/PortfolioHeroIndex.jsx'
 import { projectCategories, projects } from '../data/projects.js'
 
 export default function Portfolio() {
@@ -25,11 +27,18 @@ export default function Portfolio() {
         eyebrow="Portfolio"
         title="Work that solves real problems."
         description="A selection of websites and software systems, with a clear view of the scope and the thinking behind each build."
+        aside={<PortfolioHeroIndex />}
       >
-        <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-white/45">
+        <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-white/45 lg:hidden">
           <Sparkles className="h-3.5 w-3.5 text-brand-300" aria-hidden="true" />
           {projects.length} portfolio entries
         </p>
+        <div className="hidden lg:block">
+          <Button to="/contact">
+            Discuss a project
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Button>
+        </div>
       </PageHero>
 
       <section className="section">

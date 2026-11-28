@@ -6,6 +6,7 @@ export const projects = [
   {
     slug: 'smarttech-digital-platform',
     title: 'SmartTech Digital Centre website and digital services platform',
+    shortTitle: 'SmartTech digital platform',
     category: 'Websites & web applications',
     preview: 'website',
     cover: smarttechCover,
@@ -29,6 +30,7 @@ export const projects = [
   {
     slug: 'nu-access-student-management',
     title: 'NU-Access student management system',
+    shortTitle: 'NU-Access student system',
     category: 'Software & database systems',
     preview: 'dashboard',
     cover: nuAccessCover,
@@ -51,6 +53,7 @@ export const projects = [
   {
     slug: 'smartmoney-management-system',
     title: 'SmartMoney mobile money management system',
+    shortTitle: 'SmartMoney management system',
     category: 'Software & database systems',
     preview: 'mobile',
     cover: smartMoneyCover,

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Menu, X } from 'lucide-react'
+import { ArrowRight, Menu, Search, X } from 'lucide-react'
 import Logo from './Logo.jsx'
 import Button from '../ui/Button.jsx'
 import WhatsAppIcon from '../ui/WhatsAppIcon.jsx'
@@ -56,14 +56,14 @@ export default function Navbar() {
       <div className="container-x flex h-20 items-center justify-between gap-2 xl:gap-4">
         <Logo />
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-1 xl:flex">
+        <nav aria-label="Main navigation" className="hidden items-center xl:flex">
           {navLinks.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
               end={link.to === '/'}
               className={({ isActive }) =>
-                `relative rounded-full px-2 py-2 text-sm font-semibold transition xl:px-4 ${
+                `relative rounded-full px-2 py-2 text-sm font-semibold transition xl:px-3 ${
                   isActive ? 'text-white' : 'text-white/65 hover:text-white'
                 }`
               }
@@ -87,28 +87,46 @@ export default function Navbar() {
             href={whatsappLink()}
             target="_blank"
             rel="noreferrer noopener"
+            aria-label={whatsappLabel}
             title={whatsappLabel}
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-white/75 transition hover:border-white/30 hover:bg-white/[0.08] hover:text-white"
+            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-white/[0.04] px-3 py-2.5 text-sm font-semibold text-white/75 transition hover:border-white/30 hover:bg-white/[0.08] hover:text-white"
           >
-            <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
-            Chat on WhatsApp
+            <WhatsAppIcon className="h-5 w-5 text-[#25D366]" />
           </a>
-          <Button to="/contact" className="py-2.5">
-            Get a Quote
+          <Button
+            to="/find-quote"
+            variant="secondary"
+            className="shrink-0 whitespace-nowrap px-4 py-2.5"
+          >
+            <Search className="h-4 w-4" />
+            Find my quote
+          </Button>
+          <Button to="/contact#contact-form" className="shrink-0 whitespace-nowrap px-5 py-2.5">
+            Request a Quote
             <ArrowRight className="h-4 w-4" />
           </Button>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setOpen((value) => !value)}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-          className="grid h-11 w-11 place-items-center rounded-2xl border border-white/15 bg-white/[0.06] text-white backdrop-blur-md transition hover:border-white/30 hover:bg-white/[0.1] xl:hidden"
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2 xl:hidden">
+          <Link
+            to="/find-quote"
+            aria-label="Find my quote"
+            title="Find my quote"
+            className="grid h-11 w-11 place-items-center rounded-2xl border border-white/15 bg-white/[0.06] text-brand-200 backdrop-blur-md transition hover:border-white/30 hover:bg-white/[0.1]"
+          >
+            <Search className="h-5 w-5" aria-hidden="true" />
+          </Link>
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+            className="grid h-11 w-11 place-items-center rounded-2xl border border-white/15 bg-white/[0.06] text-white backdrop-blur-md transition hover:border-white/30 hover:bg-white/[0.1]"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>
@@ -140,12 +158,16 @@ export default function Navbar() {
                 </NavLink>
               ))}
               <div className="mt-3 flex flex-col gap-2">
-                <Button to="/contact">
-                  Get a Quote
+                <Button to="/contact#contact-form">
+                  Request a Quote
                   <ArrowRight className="h-4 w-4" />
                 </Button>
-                <Button href={whatsappLink()} variant="secondary">
-                  <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+                <Button to="/find-quote" variant="secondary">
+                  <Search className="h-4 w-4" />
+                  Find my quote
+                </Button>
+                <Button href={whatsappLink()} variant="whatsapp">
+                  <WhatsAppIcon className="h-4 w-4" />
                   {whatsappLabel}
                 </Button>
               </div>

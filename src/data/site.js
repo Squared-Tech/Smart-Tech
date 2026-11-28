@@ -1,15 +1,15 @@
 export const whatsappNumber = '260763884623'
 export const whatsappLabel = 'Chat with us on WhatsApp'
+export const representativeWhatsappLabel = 'Talk to a Representative'
 
 export const site = {
   name: 'SmartTech Digital Centre',
   shortName: 'SmartTech',
   tagline: 'Smart Digital Solutions. Real Business Growth.',
   description:
-    'SmartTech Digital Centre is an ICT, software development, digital services, and business support centre with offices in Chibombo and Lusaka, Zambia.',
+    'SmartTech Digital Centre is an ICT, software development, digital services, and business support centre with representatives serving Chibombo, Kabwe, Lusaka, and Ndola, Zambia.',
   email: 'chundweisaac@gmail.com',
   emailHref: 'mailto:chundweisaac@gmail.com',
-  location: 'Chibombo Turn Off, Chibombo District, Central Province, Zambia',
   coverage: ['Chibombo', 'Kabwe', 'Lusaka', 'Ndola', 'All of Zambia'],
 }
 
@@ -53,6 +53,7 @@ export const setActiveRepresentative = (id) => {
 }
 
 export const repLocationLabel = (rep) => rep.town
+export const repAreaLabel = (rep) => `${rep.town} representative`
 
 const enquiryIntro = 'Hello SmartTech Digital Centre, this is a website enquiry.'
 

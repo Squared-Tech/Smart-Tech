@@ -117,11 +117,11 @@ export default function TeamSection({
         <Reveal delay={0.12}>
           <div className="mt-10 flex flex-col gap-4 rounded-3xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <p className="max-w-2xl text-sm leading-relaxed text-white/60">
-              Every enquiry reaches our team on WhatsApp. Pick your location to see your local
-              contact, then choose the conversation that fits your project.
+              Every enquiry reaches our team on WhatsApp. Pick your location to see your
+              representative, then choose the conversation that fits your project.
             </p>
             <Button to="/contact" variant="secondary" className="shrink-0">
-              Choose your contact
+              Choose your representative
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>

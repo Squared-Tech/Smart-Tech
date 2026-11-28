@@ -11,7 +11,7 @@ export function RepresentativeSelector({ className = '' }) {
   return (
     <div className={className}>
       <p className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-brand-200">
-        Choose your location
+        Choose your representative
       </p>
       <div
         role="group"
@@ -52,14 +52,14 @@ export function RepresentativeSelector({ className = '' }) {
                 />
               </span>
               <span className="mt-0.5 block text-xs font-medium text-white/45">
-                Local contact
+                Representative
               </span>
             </button>
           )
         })}
       </div>
       <p className="mt-3 text-xs leading-relaxed text-white/50">
-        Your choice sets the local contact shown across the site. Every WhatsApp button opens a
+        Your choice sets the representative shown across the site. Every WhatsApp button opens a
         chat with SmartTech.
       </p>
     </div>
@@ -111,9 +111,9 @@ export function SelectedContact({ className = '' }) {
 }
 
 export default function RepresentativeSection({
-  eyebrow = 'Your local contact',
-  title = 'Talk to your nearest representative.',
-  description = 'SmartTech Digital Centre has offices in Chibombo and Lusaka, with representatives in Kabwe and Ndola. Choose your location to see your local contact. Every WhatsApp button opens a chat with SmartTech.',
+  eyebrow = 'Your representative',
+  title = 'Talk to a Representative.',
+  description = 'SmartTech Digital Centre has representatives serving Chibombo, Kabwe, Lusaka, and Ndola. Choose your location to see your representative. Every WhatsApp button opens a chat with SmartTech.',
 }) {
   return (
     <section className="section band">

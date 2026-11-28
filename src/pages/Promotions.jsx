@@ -9,6 +9,7 @@ import WhatsAppIcon from '../components/ui/WhatsAppIcon.jsx'
 import PromoCard from '../components/cards/PromoCard.jsx'
 import CtaSection from '../components/sections/CtaSection.jsx'
 import RepresentativeSection from '../components/sections/RepresentativeSection.jsx'
+import PromotionsHeroPanel from '../components/hero/PromotionsHeroPanel.jsx'
 import { promotions } from '../data/promotions.js'
 import { whatsappLink } from '../data/site.js'
 
@@ -45,12 +46,13 @@ export default function Promotions() {
         eyebrow="Promotions"
         title="Offers and packages, clearly presented."
         description="Website, document, design, CV, and data packages for clients in Chibombo, Kabwe, Lusaka, Ndola, and across Zambia. Prices are confirmed on enquiry, so every quotation matches the scope of your work."
+        aside={<PromotionsHeroPanel />}
       />
 
       <RepresentativeSection
         eyebrow="Your offers contact"
         title="Claim an offer with SmartTech."
-        description="SmartTech Digital Centre has offices in Chibombo and Lusaka, with representatives in Kabwe and Ndola. Pick your location to see your local contact. Every offer button opens a WhatsApp chat with SmartTech."
+        description="SmartTech Digital Centre has representatives serving Chibombo, Kabwe, Lusaka, and Ndola. Pick your location to see your representative. Every offer button opens a WhatsApp chat with SmartTech."
       />
 
       <section className="pb-16 sm:pb-20">

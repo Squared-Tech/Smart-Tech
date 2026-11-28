@@ -8,6 +8,7 @@ import {
   Code2,
   FileText,
   Globe2,
+  Headset,
   HeartHandshake,
   Layers,
   MapPin,
@@ -26,7 +27,6 @@ import ProjectCard from '../components/cards/ProjectCard.jsx'
 import CoverageSection from '../components/sections/CoverageSection.jsx'
 import RepresentativeSection from '../components/sections/RepresentativeSection.jsx'
 import CtaSection from '../components/sections/CtaSection.jsx'
-import { useRepresentative } from '../context/RepresentativeContext.jsx'
 import { featuredServices } from '../data/services.js'
 import { projects } from '../data/projects.js'
 import { promotions } from '../data/promotions.js'
@@ -41,8 +41,8 @@ const heroServices = [
 
 const introFeatures = [
   {
-    title: 'Four locations',
-    text: 'Offices in Chibombo and Lusaka, with representatives in Kabwe and Ndola ready to help.',
+    title: 'Four representative locations',
+    text: 'Representatives serving Chibombo, Kabwe, Lusaka, and Ndola, ready to help.',
     icon: MapPin,
   },
   {
@@ -86,7 +86,6 @@ const values = [
 ]
 
 export default function Home() {
-  const { rep } = useRepresentative()
   const featuredProjects = projects.filter((project) => project.featured)
   const featuredPromos = promotions.filter((promo) => promo.featured || promo.id === 'cv-package').slice(0, 2)
 
@@ -94,7 +93,7 @@ export default function Home() {
     <>
       <PageMeta
         title="Smart Digital Solutions and Digital Services in Zambia"
-        description="SmartTech Digital Centre provides websites, software, data services, professional documents, business support, and graphic design. Offices in Chibombo and Lusaka, serving Kabwe, Ndola, and all of Zambia."
+        description="SmartTech Digital Centre provides websites, software, data services, professional documents, business support, and graphic design. Representatives serve Chibombo, Kabwe, Lusaka, and Ndola, and clients across Zambia."
       />
 
       <section className="relative overflow-hidden">
@@ -102,7 +101,7 @@ export default function Home() {
           <Reveal>
             <span className="eyebrow">
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-              Offices in Chibombo and Lusaka, serving all of Zambia
+              Representatives serving Chibombo, Kabwe, Lusaka, and Ndola
             </span>
 
             <h1 className="mt-6 font-display text-[2.7rem] font-extrabold leading-[1.04] tracking-tight sm:text-6xl lg:text-[4.05rem]">
@@ -119,7 +118,7 @@ export default function Home() {
 
             <p className="mt-4 flex items-start gap-2 text-sm font-semibold text-brand-200">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              Offices in Chibombo and Lusaka. Serving Chibombo, Kabwe, Lusaka, Ndola, and all
+              Representatives serving Chibombo, Kabwe, Lusaka, Ndola, and all
               of Zambia.
             </p>
 
@@ -179,14 +178,9 @@ export default function Home() {
                 </div>
 
                 <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3 backdrop-blur-md">
-                  <span className="inline-flex items-start gap-2 text-xs text-white/70">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-200" aria-hidden="true" />
-                    <span>
-                      <span className="block font-semibold text-white/80">{rep.name}</span>
-                      <span className="block text-white/50">
-                        {rep.town} local contact
-                      </span>
-                    </span>
+                  <span className="inline-flex items-center gap-2 text-xs font-semibold text-white/80">
+                    <Headset className="h-4 w-4 shrink-0 text-brand-200" aria-hidden="true" />
+                    Talk to a Representative
                   </span>
                   <a
                     href={whatsappLink()}
@@ -220,11 +214,11 @@ export default function Home() {
               A digital partner for the way Zambian businesses work.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-white/65">
-              SmartTech Digital Centre is an ICT and digital services business with offices in
-              Chibombo and Lusaka. Our Chibombo office is at Chibombo Turn Off in Central Province,
-              and our Lusaka office serves clients from the capital. We help individuals,
-              businesses, institutions, and organizations with websites, software, data services,
-              professional documents, business support, and everyday digital work.
+              SmartTech Digital Centre is an ICT and digital services business with representatives
+              serving Chibombo, Kabwe, Lusaka, and Ndola. We help individuals, businesses,
+              institutions, and organizations with websites, software, data services, professional
+              documents, business support, and everyday digital work. Many services are delivered
+              remotely, so clients across Zambia can work with us wherever they are.
             </p>
             <p className="mt-4 text-base leading-relaxed text-white/65">
               Our approach is simple: technology should make your work simpler, faster, and more

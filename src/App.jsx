@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { RepresentativeProvider } from './context/RepresentativeContext.jsx'
@@ -13,8 +13,11 @@ import Services from './pages/Services.jsx'
 import Portfolio from './pages/Portfolio.jsx'
 import ProjectDetail from './pages/ProjectDetail.jsx'
 import Promotions from './pages/Promotions.jsx'
+import FindQuote from './pages/FindQuote.jsx'
 import Contact from './pages/Contact.jsx'
 import NotFound from './pages/NotFound.jsx'
+
+const AdminApp = lazy(() => import('./admin/AdminApp.jsx'))
 
 function ScrollManager() {
   const location = useLocation()
@@ -50,6 +53,23 @@ function ScrollManager() {
 export default function App() {
   const location = useLocation()
   const reduceMotion = useReducedMotion()
+  const isAdmin = location.pathname === '/admin' || location.pathname.startsWith('/admin/')
+
+  if (isAdmin) {
+    return (
+      <Suspense
+        fallback={
+          <div className="grid min-h-screen place-items-center bg-[#0C0319] text-sm text-white/50">
+            Loading admin dashboard...
+          </div>
+        }
+      >
+        <Routes>
+          <Route path="/admin/*" element={<AdminApp />} />
+        </Routes>
+      </Suspense>
+    )
+  }
 
   return (
     <RepresentativeProvider>
@@ -81,6 +101,7 @@ export default function App() {
               <Route path="/portfolio" element={<Portfolio />} />
               <Route path="/portfolio/:slug" element={<ProjectDetail />} />
               <Route path="/promotions" element={<Promotions />} />
+              <Route path="/find-quote" element={<FindQuote />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
